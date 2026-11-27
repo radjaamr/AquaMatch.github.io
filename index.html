@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="id">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <meta content="Sistem pakar rekomendasi awal ikan hias air tawar dan ikan predator." name="description"/>
+  <title>
+   AquaMatch — Temukan penghuni akuariummu
+  </title>
+  <style>
+/* AquaMatch — tampilan dan responsivitas */
+
+:root {
+  color-scheme: dark;
+  --bg: #061b22;
+  --panel: #0e3039;
+  --ink: #f1f9f5;
+  --sub: #a7c9c3;
+  --mint: #aaf0d6;
+  --line: #315759;
+  --amber: #ffdb92;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font: 16px/1.6 "Segoe UI",system-ui,sans-serif;
+  color: var(--ink);
+  background: radial-gradient(ellipse at 80% 6%,#1b5d55 0,transparent 35%),linear-gradient(165deg,#061b22,#0b3035 48%,#061b22);
+}
+
+a {
+  color: var(--mint);
+}
+
+button,input,select {
+  font: inherit;
+}
+
+button,a,input,select {
+  outline-offset: 3px;
+}
+
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible {
+  outline: 3px solid #fff0a8;
+}
+
+.wrap {
+  max-width: 1120px;
+  width: calc(100% - 40px);
+  margin: auto;
+}
+
+.nav {
+  padding: 24px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #ffffff20;
+}
+
+.brand {
+  font-weight: 800;
+  letter-spacing: -.04em;
+  font-size: 1.35rem;
+  text-decoration: none;
+  color: white;
+}
+
+.brand span {
+  color: var(--mint);
+}
+
+.navlinks {
+  display: flex;
+  gap: 24px;
+}
+
+.navlinks a {
+  color: #c9e0dc;
+  text-decoration: none;
+  font-size: .9rem;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  align-items: center;
+  gap: 40px;
+  padding: 76px 0 72px;
+}
+
+.eyebrow {
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #b7efde;
+}
+
+.hero h1 {
+  font-size: clamp(2.7rem,5.8vw,4.9rem);
+  line-height: 1.08;
+  letter-spacing: -.055em;
+  margin: 18px 0;
+}
+
+.hero h1 em {
+  font-family: Georgia,serif;
+  font-weight: 400;
+  color: var(--mint);
+}
+
+.hero p {
+  max-width: 580px;
+  font-size: 1.08rem;
+  color: #b9d6d1;
+}
+
+.button {
+  border: 0;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 23px;
+  font-weight: 750;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .15s,background .15s;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.primary {
+  background: var(--mint);
+  color: #092c29;
+}
+
+.secondary {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid #5c817c;
+}
+
+.hero-art {
+  height: 345px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 48% 48% 23% 23%;
+  border: 1px solid #8ce0cc54;
+  background: radial-gradient(ellipse at 50% 30%,#5eaf91,#165456 58%,#092f3b);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 35px 80px #0004;
+}
+
+.hero-art:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 22%;
+  background: linear-gradient(transparent,#102f29);
+}
+
+.fish {
+  font-size: 8.5rem;
+  filter: drop-shadow(0 15px 18px #052621aa);
+  transform: rotate(-9deg);
+}
+
+.bubbles {
+  position: absolute;
+  inset: 25px 32px;
+  color: #d4ffec99;
+  font-size: 1.5rem;
+  line-height: 2.5;
+}
+
+.section {
+  padding: 36px 0 80px;
+}
+
+.intro {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  align-items: end;
+  margin-bottom: 25px;
+}
+
+.intro h2 {
+  font-size: clamp(2rem,4vw,3rem);
+  line-height: 1.1;
+  letter-spacing: -.04em;
+  margin: 10px 0;
+}
+
+.intro p {
+  color: var(--sub);
+  max-width: 480px;
+  margin: 0;
+}
+
+.panel {
+  background: #0c3038e8;
+  border: 1px solid #7eb9a63b;
+  border-radius: 24px;
+  padding: clamp(20px,4vw,38px);
+  box-shadow: 0 22px 70px #0003;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 20px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.field.full {
+  grid-column: 1/-1;
+}
+
+.field label {
+  font-weight: 700;
+  font-size: .95rem;
+}
+
+.hint {
+  font-size: .87rem;
+  color: var(--sub);
+}
+
+input,select {
+  background: #07252c;
+  border: 1px solid #537a76;
+  color: white;
+  border-radius: 10px;
+  padding: 12px 13px;
+  width: 100%;
+  min-height: 49px;
+}
+
+input::placeholder {
+  color: #86a6a0;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 26px;
+}
+
+.notice {
+  margin: 20px 0 0;
+  border: 1px solid #c29f5a80;
+  background: #765c231c;
+  color: #ffe5b0;
+  border-radius: 12px;
+  padding: 15px;
+}
+
+.error {
+  border-color: #d8787880;
+  background: #922f2f1f;
+  color: #ffd3ca;
+}
+
+.results {
+  margin-top: 40px;
+  border-top: 1px solid var(--line);
+  padding-top: 30px;
+}
+
+.results h2 {
+  font-size: 2rem;
+  line-height: 1.2;
+  margin: 8px 0;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.card {
+  background: #143f42;
+  border: 1px solid #75b29b55;
+  border-radius: 18px;
+  padding: 22px;
+}
+
+.cardhead {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  background: #6fcdb334;
+  width: 54px;
+  height: 54px;
+  border-radius: 15px;
+  font-size: 1.8rem;
+  flex: none;
+}
+
+.card h3 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.scientific {
+  font-style: italic;
+  color: #a6c9c0;
+  font-size: .9rem;
+}
+
+.tag {
+  display: inline-block;
+  color: #c5f6e4;
+  border: 1px solid #83cbb455;
+  border-radius: 50px;
+  padding: 3px 10px;
+  margin-top: 14px;
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+.card p,.card li {
+  font-size: .93rem;
+  color: #d3eae2;
+}
+
+.card ul {
+  padding-left: 20px;
+}
+
+.small {
+  font-size: .9rem;
+  color: var(--sub);
+}
+
+details {
+  border-bottom: 1px solid var(--line);
+  padding: 15px 0;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 26px 0 40px;
+  color: var(--sub);
+  font-size: .9rem;
+}
+
+.hidden,[hidden] {
+  display: none !important;
+}
+
+@media (max-width:720px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 48px 0;
+  }
+
+  .hero-art {
+    height: 250px;
+    border-radius: 100px 100px 25px 25px;
+  }
+
+  .fish {
+    font-size: 6rem;
+  }
+
+  .form-grid,.cards {
+    grid-template-columns: 1fr;
+  }
+
+  .field.full {
+    grid-column: auto;
+  }
+
+  .intro {
+    display: block;
+  }
+
+  .navlinks {
+    gap: 12px;
+  }
+
+  .navlinks a {
+    font-size: .82rem;
+  }
+
+}
+</style>
+ </head>
+ <body>
+  <header class="wrap">
+   <nav aria-label="Navigasi utama" class="nav">
+    <a class="brand" href="#awal">🐠 Aqua<span>Match</span></a>
+    <div class="navlinks">
+     <a href="#konsultasi">
+      Konsultasi
+     </a>
+     <a href="#cara">
+      Cara kerja
+     </a>
+    </div>
+   </nav>
+  </header>
+  <main>
+   <section class="hero wrap" id="awal">
+    <div>
+     <div class="eyebrow">
+      Sistem pakar ikan hias air tawar
+     </div>
+     <h1>
+      Temukan penghuni
+      <em>
+       yang cocok
+      </em>
+      untuk akuariummu.
+     </h1>
+     <p>
+      Dari ikan hias hingga ikan predator, temukan pilihan awal berdasarkan kondisi akuarium dan aturan sederhana.
+     </p>
+     <a class="button primary" href="#konsultasi">
+      Mulai konsultasi
+     </a>
+    </div>
+    <div aria-label="Ilustrasi ikan di akuarium" class="hero-art" role="img">
+     <div class="bubbles">°　　◦　　°<br/>　　◦　　　　°</div>
+     <div aria-hidden="true" class="fish">
+      🐠
+     </div>
+    </div>
+   </section>
+   <section class="section wrap" id="konsultasi">
+    <div class="intro">
+     <div>
+      <div class="eyebrow">
+       01 / Konsultasi
+      </div>
+      <h2>
+       Kenali akuariummu.
+      </h2>
+     </div>
+     <p>
+      Isi sesuai kondisi sebenarnya. Ukuran dasar akuarium penting bagi ikan yang aktif atau tumbuh besar.
+     </p>
+    </div>
+    <div class="panel">
+     <form id="consult" novalidate="">
+      <div class="form-grid">
+       <div class="field">
+        <label for="volume">
+         Volume air (liter)
+        </label>
+        <input id="volume" max="10000" min="1" placeholder="Contoh: 60" required="" step="any" type="number"/>
+        <span class="hint">
+         Perkiraan air sebenarnya, bukan hanya ukuran luar.
+        </span>
+       </div>
+       <div class="field">
+        <label for="temp">
+         Suhu air (°C)
+        </label>
+        <input id="temp" max="45" min="0" placeholder="Contoh: 25" required="" step="any" type="number"/>
+        <span class="hint">
+         Ukur dengan termometer.
+        </span>
+       </div>
+       <div class="field">
+        <label for="length">
+         Panjang akuarium (cm)
+        </label>
+        <input id="length" max="1000" min="1" placeholder="Contoh: 100" required="" step="any" type="number"/>
+       </div>
+       <div class="field">
+        <label for="width">
+         Lebar akuarium (cm)
+        </label>
+        <input id="width" max="1000" min="1" placeholder="Contoh: 40" required="" step="any" type="number"/>
+       </div>
+       <div class="field">
+        <label for="category">
+         Jenis ikan yang diminati
+        </label>
+        <select id="category" required="">
+         <option value="">
+          Pilih kategori
+         </option>
+         <option value="hias">
+          Ikan hias umum
+         </option>
+         <option value="predator">
+          Ikan predator
+         </option>
+         <option value="semua">
+          Lihat semua kategori
+         </option>
+        </select>
+       </div>
+       <div class="field">
+        <label for="experience">
+         Pengalaman memelihara ikan
+        </label>
+        <select id="experience" required="">
+         <option value="">
+          Pilih pengalaman
+         </option>
+         <option value="pemula">
+          Pemula
+         </option>
+         <option value="berpengalaman">
+          Berpengalaman
+         </option>
+        </select>
+       </div>
+       <div class="field">
+        <label for="preference">
+         Cara pemeliharaan yang direncanakan
+        </label>
+        <select id="preference" required="">
+         <option value="">
+          Pilih cara pemeliharaan
+         </option>
+         <option value="sendiri">
+          Satu ikan
+         </option>
+         <option value="kelompok">
+          Ikan berkelompok
+         </option>
+         <option value="bebas">
+          Belum menentukan
+         </option>
+        </select>
+       </div>
+       <div class="field">
+        <label for="residents">
+         Apakah ada ikan kecil atau udang?
+        </label>
+        <select id="residents" required="">
+         <option value="">
+          Pilih kondisi akuarium
+         </option>
+         <option value="ada">
+          Ya, ada ikan kecil atau udang
+         </option>
+         <option value="tidak">
+          Tidak ada
+         </option>
+         <option value="tidak_tahu">
+          Belum tahu
+         </option>
+        </select>
+        <span class="hint">
+         Untuk predator, periksa kompatibilitas spesies secara terpisah.
+        </span>
+       </div>
+       <div class="field">
+        <label for="filter">
+         Apakah ada filter yang berfungsi?
+        </label>
+        <select id="filter" required="">
+         <option value="">
+          Pilih jawaban
+         </option>
+         <option value="ya">
+          Ya
+         </option>
+         <option value="tidak">
+          Belum
+         </option>
+        </select>
+       </div>
+       <div class="field">
+        <label for="cycle">
+         Apakah siklus akuarium sudah matang?
+        </label>
+        <select id="cycle" required="">
+         <option value="">
+          Pilih jawaban
+         </option>
+         <option value="ya">
+          Ya, sudah diperiksa
+         </option>
+         <option value="tidak">
+          Belum atau belum tahu
+         </option>
+        </select>
+        <span class="hint">
+         Periksa kualitas air, termasuk amonia dan nitrit.
+        </span>
+       </div>
+      </div>
+      <div class="actions">
+       <button class="button primary" type="submit">
+        Lihat rekomendasi
+       </button>
+       <button class="button secondary" type="reset">
+        Isi ulang
+       </button>
+      </div>
+      <div class="notice error" hidden="" id="error" role="alert">
+      </div>
+     </form>
+     <section aria-live="polite" class="results" hidden="" id="results">
+      <div class="eyebrow">
+       Hasil konsultasi
+      </div>
+      <h2>
+       Ini hasil pencocokannya.
+      </h2>
+      <p class="small" id="summary">
+      </p>
+      <div class="notice" hidden="" id="warning">
+      </div>
+      <div class="cards" id="cards">
+      </div>
+      <div class="notice">
+       <strong>
+        Ingat:
+       </strong>
+       Ini penyaringan awal untuk tugas, bukan jaminan ikan aman dipelihara. Pastikan pH, kesadahan, kualitas air, kebutuhan pakan, jumlah ikan, dan kecocokan penghuni diperiksa berdasarkan spesies. Aturan prototipe belum divalidasi oleh pakar.
+      </div>
+     </section>
+    </div>
+   </section>
+   <section class="section wrap" id="cara">
+    <div class="intro">
+     <div>
+      <div class="eyebrow">
+       02 / Di balik AquaMatch
+      </div>
+      <h2>
+       Cara kerja sistem.
+      </h2>
+     </div>
+     <p>
+      Fakta yang kamu masukkan dicocokkan dengan aturan IF–THEN menggunakan forward chaining.
+     </p>
+    </div>
+    <div class="panel">
+     <details open="">
+      <summary>
+       Contoh aturan ikan predator
+      </summary>
+      <p class="small">
+       JIKA akuarium siap, kategori predator dipilih, volume, panjang, lebar dan suhu memenuhi batas aturan, pengguna berpengalaman, serta tidak ada ikan kecil atau udang, MAKA sistem dapat menampilkan ikan yang memenuhi semua syarat tersebut. Ini tetap perlu pemeriksaan kompatibilitas dan perawatan lebih lanjut.
+      </p>
+     </details>
+     <details>
+      <summary>
+       Kenapa ikan predator tidak selalu muncul?
+      </summary>
+      <p class="small">
+       Ukuran dewasa dan kebutuhan ruang tiap spesies berbeda. Ikan predator dalam prototipe hanya ditampilkan untuk pengguna berpengalaman, dengan preferensi satu ikan atau belum menentukan, serta tanpa ikan kecil atau udang. Aturan ini adalah penyaringan konservatif, bukan penilaian lengkap.
+      </p>
+     </details>
+     <details>
+      <summary>
+       Referensi ikan dan akuarium
+      </summary>
+      <ul class="small">
+       <li>
+        <a href="https://www.seriouslyfish.com/species/astronotus-ocellatus/" rel="noopener noreferrer" target="_blank">
+         Oscar — Seriously Fish
+        </a>
+       </li>
+       <li>
+        <a href="https://www.seriouslyfish.com/species/polypterus-senegalus/" rel="noopener noreferrer" target="_blank">
+         Palmas Senegal — Seriously Fish
+        </a>
+       </li>
+       <li>
+        <a href="https://www.seriouslyfish.com/species/carinotetraodon-irrubesco/" rel="noopener noreferrer" target="_blank">
+         Redtail puffer — Seriously Fish
+        </a>
+       </li>
+       <li>
+        <a href="https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-danios-and-white-cloud-mountain-minnows/" rel="noopener noreferrer" target="_blank">
+         Danio — OATA
+        </a>
+       </li>
+       <li>
+        <a href="https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-set-up-and-look-after-a-freshwater-tank-aquarium/" rel="noopener noreferrer" target="_blank">
+         Persiapan akuarium — OATA
+        </a>
+       </li>
+      </ul>
+     </details>
+    </div>
+   </section>
+  </main>
+  <footer>
+   <div class="wrap">
+    🐠 AquaMatch · Prototipe sistem pakar untuk tugas Kecerdasan Buatan
+   </div>
+  </footer>
+  <script>
+/**
+ * AquaMatch — Sistem Pakar Rekomendasi Ikan Hias dan Predator
+ * Metode: pencocokan aturan IF–THEN (forward chaining sederhana).
+ *
+ * Catatan: batas berikut adalah aturan prototipe untuk tugas akademik,
+ * bukan hasil validasi oleh pakar ikan/akuarium.
+ */
+
+// ============================================================
+// 1. BASIS PENGETAHUAN (RULE BASE)
+// ============================================================
+
+const fishRules = [
+  {
+    id: 'R1',
+    name: 'Cupang',
+    latin: 'Betta splendens',
+    icon: '🐠',
+    category: 'hias',
+    volume: 25,
+    length: 40,
+    width: 25,
+    minTemp: 24,
+    maxTemp: 28,
+    keeping: 'sendiri',
+    experienced: false,
+    care: 'Satu cupang jantan; hindari arus terlalu kuat dan periksa kecocokan penghuni.'
+  },
+  {
+    id: 'R2',
+    name: 'Guppy',
+    latin: 'Poecilia reticulata',
+    icon: '🐟',
+    category: 'hias',
+    volume: 60,
+    length: 60,
+    width: 30,
+    minTemp: 24,
+    maxTemp: 28,
+    keeping: 'kelompok',
+    experienced: false,
+    care: 'Rencanakan komposisi kelompok dan potensi perkembangbiakan.'
+  },
+  {
+    id: 'R3',
+    name: 'Platy',
+    latin: 'Xiphophorus maculatus',
+    icon: '🐟',
+    category: 'hias',
+    volume: 60,
+    length: 60,
+    width: 30,
+    minTemp: 23,
+    maxTemp: 27,
+    keeping: 'kelompok',
+    experienced: false,
+    care: 'Perhatikan jumlah ikan, kualitas air, dan potensi perkembangbiakan.'
+  },
+  {
+    id: 'R4',
+    name: 'Zebra danio',
+    latin: 'Danio rerio',
+    icon: '🐟',
+    category: 'hias',
+    volume: 80,
+    length: 90,
+    width: 30,
+    minTemp: 20,
+    maxTemp: 25,
+    keeping: 'kelompok',
+    experienced: false,
+    care: 'Ikan aktif yang memerlukan kelompok dan ruang berenang panjang.'
+  },
+  {
+    id: 'R5',
+    name: 'Oscar',
+    latin: 'Astronotus ocellatus',
+    icon: '🐟',
+    category: 'predator',
+    volume: 400,
+    length: 150,
+    width: 60,
+    minTemp: 24,
+    maxTemp: 28,
+    keeping: 'sendiri',
+    experienced: true,
+    care: 'Tumbuh besar dan menghasilkan banyak limbah. Perlu filtrasi memadai; ikan kecil dapat dimangsa. Periksa diet bervariasi dan ukuran dewasa.'
+  },
+  {
+    id: 'R6',
+    name: 'Palmas Senegal',
+    latin: 'Polypterus senegalus',
+    icon: '🐉',
+    category: 'predator',
+    volume: 400,
+    length: 150,
+    width: 60,
+    minTemp: 24,
+    maxTemp: 28,
+    keeping: 'sendiri',
+    experienced: true,
+    care: 'Ikan dasar yang memangsa ikan kecil. Perlu penutup rapat, akses ke permukaan, tempat bersembunyi, dan ruang dasar yang cukup.'
+  },
+  {
+    id: 'R7',
+    name: 'Redtail puffer',
+    latin: 'Carinotetraodon irrubesco',
+    icon: '🐡',
+    category: 'predator',
+    volume: 60,
+    length: 60,
+    width: 30,
+    minTemp: 22,
+    maxTemp: 28,
+    keeping: 'sendiri',
+    experienced: true,
+    care: 'Puffer dapat menggigit sirip serta memangsa udang atau siput. Sediakan tanaman, persembunyian, dan pakan yang sesuai; cek kebutuhan spesies.'
+  }
+];
+
+// ============================================================
+// 2. MESIN INFERENSI (INFERENCE ENGINE)
+// ============================================================
+
+function infer(facts) {
+  // R0: jangan memberikan rekomendasi jika akuarium belum siap.
+  if (facts.filter !== 'ya' || facts.cycle !== 'ya') {
+    return { status: 'not_ready', matches: [] };
+  }
+
+  // Setiap ikan hanya ditampilkan jika semua syarat aturannya terpenuhi.
+  const matches = fishRules.filter((rule) => {
+    const categoryMatches =
+      facts.category === 'semua' || facts.category === rule.category;
+
+    const aquariumMatches =
+      facts.volume >= rule.volume &&
+      facts.length >= rule.length &&
+      facts.width >= rule.width &&
+      facts.temp >= rule.minTemp &&
+      facts.temp <= rule.maxTemp;
+
+    const keepingMatches =
+      facts.preference === 'bebas' || facts.preference === rule.keeping;
+
+    const experienceMatches =
+      !rule.experienced || facts.experience === 'berpengalaman';
+
+    const residentsMatch =
+      rule.category !== 'predator' || facts.residents === 'tidak';
+
+    return (
+      categoryMatches &&
+      aquariumMatches &&
+      keepingMatches &&
+      experienceMatches &&
+      residentsMatch
+    );
+  });
+
+  return {
+    status: matches.length ? 'matched' : 'none',
+    matches
+  };
+}
+
+// ============================================================
+// 3. ELEMEN HTML DAN FUNGSI BANTUAN
+// ============================================================
+
+const form = document.getElementById('consult');
+const error = document.getElementById('error');
+const results = document.getElementById('results');
+const summary = document.getElementById('summary');
+const warning = document.getElementById('warning');
+const cards = document.getElementById('cards');
+
+function resetOutput() {
+  error.hidden = true;
+  error.textContent = '';
+
+  results.hidden = true;
+  warning.hidden = true;
+  warning.textContent = '';
+
+  cards.replaceChildren();
+}
+
+function el(tag, className, text) {
+  const element = document.createElement(tag);
+
+  if (className) {
+    element.className = className;
+  }
+
+  if (text !== undefined) {
+    element.textContent = text;
+  }
+
+  return element;
+}
+
+// ============================================================
+// 4. TAMPILAN KARTU HASIL REKOMENDASI
+// ============================================================
+
+function renderCard(fish) {
+  const card = el('article', 'card');
+  const cardHead = el('div', 'cardhead');
+  const icon = el('div', 'icon', fish.icon);
+  const titles = el('div');
+
+  icon.setAttribute('aria-hidden', 'true');
+  titles.append(
+    el('h3', '', fish.name),
+    el('div', 'scientific', fish.latin)
+  );
+  cardHead.append(icon, titles);
+
+  const category = fish.category === 'predator' ? 'Predator' : 'Ikan hias';
+  const tag = el('span', 'tag', `${category} · Aturan ${fish.id}`);
+  const description = el('p', '', 'Kondisi yang memenuhi aturan:');
+  const list = el('ul');
+
+  const requirements = [
+    `Volume minimal ${fish.volume} L; panjang minimal ${fish.length} cm dan lebar minimal ${fish.width} cm.`,
+    `Suhu dalam batas aturan ${fish.minTemp}–${fish.maxTemp}°C.`,
+    fish.keeping === 'sendiri'
+      ? 'Direncanakan satu ikan atau belum ditentukan.'
+      : 'Direncanakan berkelompok atau belum ditentukan.',
+    ...(fish.experienced
+      ? ['Pengguna berpengalaman; tidak ada ikan kecil atau udang.']
+      : [])
+  ];
+
+  requirements.forEach((requirement) => {
+    list.append(el('li', '', requirement));
+  });
+
+  const care = el('p', '', `Catatan: ${fish.care}`);
+  card.append(cardHead, tag, description, list, care);
+
+  return card;
+}
+
+// ============================================================
+// 5. VALIDASI FORMULIR DAN HASIL KONSULTASI
+// ============================================================
+
+form.addEventListener('submit', (event) => {
+  event.preventDefault();
+  resetOutput();
+
+  const fieldIds = [
+    'volume',
+    'temp',
+    'length',
+    'width',
+    'category',
+    'experience',
+    'preference',
+    'residents',
+    'filter',
+    'cycle'
+  ];
+
+  const raw = Object.fromEntries(
+    fieldIds.map((id) => [id, document.getElementById(id).value.trim()])
+  );
+
+  if (fieldIds.some((id) => !raw[id])) {
+    error.textContent = 'Lengkapi semua kolom terlebih dahulu.';
+    error.hidden = false;
+    return;
+  }
+
+  const facts = {
+    ...raw,
+    volume: Number(raw.volume),
+    temp: Number(raw.temp),
+    length: Number(raw.length),
+    width: Number(raw.width)
+  };
+
+  const invalid =
+    !Number.isFinite(facts.volume) || facts.volume < 1 || facts.volume > 10000 ||
+    !Number.isFinite(facts.temp) || facts.temp < 0 || facts.temp > 45 ||
+    !Number.isFinite(facts.length) || facts.length < 1 || facts.length > 1000 ||
+    !Number.isFinite(facts.width) || facts.width < 1 || facts.width > 1000;
+
+  if (invalid) {
+    error.textContent =
+      'Periksa angka: volume 1–10.000 L, suhu 0–45°C, serta panjang dan lebar 1–1.000 cm.';
+    error.hidden = false;
+    return;
+  }
+
+  const answer = infer(facts);
+  results.hidden = false;
+
+  if (answer.status === 'not_ready') {
+    summary.textContent = 'Akuarium perlu disiapkan terlebih dahulu.';
+    warning.textContent =
+      'Aturan R0: rekomendasi ditahan karena filter belum tersedia atau siklus akuarium belum dipastikan matang. Siapkan filter dan periksa kualitas air.';
+    warning.hidden = false;
+  } else if (answer.status === 'none') {
+    summary.textContent =
+      'Belum ada ikan dalam basis pengetahuan yang sesuai dengan data tersebut.';
+    warning.textContent =
+      'Periksa kembali data. Untuk kategori predator, sistem mensyaratkan pengalaman, ukuran akuarium yang memadai, dan tidak adanya ikan kecil atau udang.';
+    warning.hidden = false;
+  } else {
+    summary.textContent =
+      `Ditemukan ${answer.matches.length} pilihan yang memenuhi aturan.`;
+
+    answer.matches.forEach((fish) => {
+      cards.append(renderCard(fish));
+    });
+  }
+
+  results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+form.addEventListener('reset', resetOutput);
+</script>
+ </body>
+</html>
